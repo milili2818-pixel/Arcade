@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎮 ARCADE ZONE</h1>
+    <p>Tu mundo de juegos y diversión</p>
+</header>
+
+<nav id="mainNav">
+    <button class="nav-link active" data-section="pacman">🟡 Pac-Man</button>
+    <button class="nav-link" data-section="snake">🐍 Serpiente</button>
+    <button class="nav-link" data-section="solitaire">🃏 Solitario</button>
+    <button class="nav-link" data-section="music">🎵 Música</button>
+    <button class="nav-link" data-section="memory">🧠 Memoria</button>
+    <button class="nav-link" data-section="tictactoe">❎ Tres en raya</button>
+    <button class="nav-link" data-section="multiplayer">🤖 MULTIPLAYER WITH BOT</button>
+</nav>
+
+<main>
+
+    <section class="view active" id="pacman">
+        <h2>🟡 Pac-Man</h2>
+        <p class="hint">Recoge todos los puntos y evita que los fantasmas te atrapen.</p>
+        <div class="toolbar">
+            <span class="score">Puntos: <b id="pacScore">0</b></span>
+            <button class="primary" id="pacRestart">Nueva partida</button>
+        </div>
+        <canvas id="pacCanvas" width="560" height="336"></canvas>
+        <p class="message" id="pacMessage">¡Recoge todos los puntos!</p>
+        <div class="controls">
+            <span></span><button data-pac="up">⬆️</button><span></span>
+            <button data-pac="left">⬅️</button>
+            <button data-pac="down">⬇️</button>
+            <button data-pac="right">➡️</button>
+        </div>
+    </section>
+
+    <section class="view" id="snake">
+        <h2>🐍 Serpiente</h2>
+        <p class="hint">Come la comida, crece y evita chocar contra las paredes o contigo mismo.</p>
+        <div class="toolbar">
+            <span class="score">Puntos: <b id="snakeScore">0</b></span>
+            <button class="primary" id="snakeRestart">Nueva partida</button>
+        </div>
+        <canvas id="snakeCanvas" width="480" height="480"></canvas>
+        <p class="message" id="snakeMessage">Pulsa una dirección para empezar.</p>
+        <div class="controls">
+            <span></span><button data-snake="up">⬆️</button><span></span>
+            <button data-snake="left">⬅️</button>
+            <button data-snake="down">⬇️</button>
+            <button data-snake="right">➡️</button>
+        </div>
+    </section>
+
+    <section class="view" id="solitaire">
+        <h2>🃏 Solitario</h2>
+        <p class="hint">Ordena las cartas del As al Rey alternando colores.</p>
+        <div class="sol-top">
+            <div>
+                <span class="score">Movimientos: <b id="solMoves">0</b></span>
+                <p class="small">Cartas completadas: <b id="solFoundCount">0 / 52</b></p>
+            </div>
+            <div class="toolbar">
+                <button class="primary" id="solNew">Nueva partida</button>
+                <button id="solUndo">Deshacer</button>
+            </div>
+        </div>
+        <div class="sol-piles">
+            <div class="pile" id="stock"></div>
+            <div class="pile" id="waste"></div>
+            <div class="pile foundation" data-found="0">♠</div>
+            <div class="pile foundation" data-found="1">♥</div>
+            <div class="pile foundation" data-found="2">♦</div>
+            <div class="pile foundation" data-found="3">♣</div>
+            <div class="pile"></div>
+        </div>
+        <div id="foundations" class="sol-piles"></div>
+        <div id="tableau"></div>
+    </section>
+
+    <section class="view" id="music">
+        <h2>🎵 Música</h2>
+        <p class="hint">Busca tus canciones favoritas y escucha sus vistas previas.</p>
+        <form id="musicForm" class="toolbar">
+            <input id="musicQuery" type="search" placeholder="Busca una canción o artista..." required>
+            <button class="primary" type="submit">Buscar</button>
+        </form>
+        <p id="musicStatus" class="status"></p>
+        <div id="trackList" class="track-list"></div>
+        <div class="player">
+            <h3 id="nowTitle">Ninguna canción seleccionada</h3>
+            <p id="nowArtist" class="hint"></p>
+            <audio id="audioPlayer" controls></audio>
+        </div>
+    </section>
+
+    <section class="view" id="memory">
+        <h2>🧠 Memoria</h2>
+        <p class="hint">Encuentra las ocho parejas de cartas iguales.</p>
+        <div class="toolbar">
+            <span class="score">Movimientos: <b id="memMoves">0</b></span>
+            <button class="primary" id="memStart">Mezclar cartas</button>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="status" id="memStatus">Encuentra las parejas iguales.</p>
+    </section>
+
+    <section class="view" id="tictactoe">
+        <h2>❎ Tres en raya</h2>
+        <p class="hint">Juega con otra persona en el mismo dispositivo.</p>
+        <div class="toolbar">
+            <button class="primary" id="tttStart">Reiniciar partida</button>
+        </div>
+        <div class="ttt" id="tttBoard"></div>
+        <p class="status" id="tttStatus">Turno de X</p>
+    </section>
+
+    <!-- MULTIPLAYER WITH BOT -->
+    <section class="view" id="multiplayer">
+        <h2>🤖 MULTIPLAYER WITH BOT</h2>
+        <p class="hint">¡Desafía a la computadora en estos siete minijuegos!</p>
+
+        <div class="bot-menu" id="botMenu">
+            <button class="bot-game-card" data-bot-game="botTtt">❎<strong>Tic-Tac-Toe</strong><span>Gana al bot alineando tres símbolos.</span></button>
+            <button class="bot-game-card" data-bot-game="rps">✊<strong>Piedra, papel o tijera</strong><span>Compite en una partida al mejor de cinco.</span></button>
+            <button class="bot-game-card" data-bot-game="connect4">🔴<strong>Connect 4</strong><span>Conecta cuatro fichas antes que el bot.</span></button>
+            <button class="bot-game-card" data-bot-game="hangman">🔤<strong>Ahorcado</strong><span>Adivina la palabra secreta.</span></button>
+            <button class="bot-game-card" data-bot-game="memoryBattle">🧠<strong>Memory Battle</strong><span>Encuentra más parejas que la computadora.</span></button>
+            <button class="bot-game-card" data-bot-game="battleship">🚢<strong>Battleship</strong><span>Encuentra y hunde los barcos del bot.</span></button>
+            <button class="bot-game-card" data-bot-game="guess">🔢<strong>Guess the Number</strong><span>Adivina el número secreto.</span></button>
+        </div>
+
+        <div class="bot-game-panel" id="botTtt">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>❎ Tic-Tac-Toe contra el bot</h3>
+            <p class="status" id="botTttStatus">Tú eres X. El bot es O.</p>
+            <div class="ttt bot-ttt" id="botTttBoard"></div>
+            <p class="status" id="botTttScore">Victorias: 0 | Derrotas: 0 | Empates: 0</p>
+            <button class="primary" id="botTttReset">Nueva partida</button>
+        </div>
+
+        <div class="bot-game-panel" id="rps">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>✊ Piedra, papel o tijera</h3>
+            <p class="status" id="rpsStatus">Primero en ganar 3 rondas gana la partida.</p>
+            <div class="rps-options">
+                <button data-rps="piedra">✊ Piedra</button>
+                <button data-rps="papel">✋ Papel</button>
+                <button data-rps="tijera">✌️ Tijera</button>
+            </div>
+            <p class="status" id="rpsResult">Elige tu jugada.</p>
+            <p class="score" id="rpsScore">Tú: 0 | Bot: 0</p>
+            <button class="primary" id="rpsReset">Reiniciar</button>
+        </div>
+
+        <div class="bot-game-panel" id="connect4">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>🔴 Connect 4</h3>
+            <p class="status" id="c4Status">Tú eres rojo. El bot es amarillo.</p>
+            <div class="connect4-board" id="connect4Board"></div>
+            <button class="primary" id="c4Reset">Nueva partida</button>
+        </div>
+
+        <div class="bot-game-panel" id="hangman">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>🔤 Ahorcado</h3>
+            <p class="status" id="hangStatus">Adivina la palabra.</p>
+            <div class="hang-word" id="hangWord"></div>
+            <p class="status" id="hangLetters">Letras usadas: ninguna</p>
+            <p class="score" id="hangTries">Intentos restantes: 6</p>
+            <div class="letter-grid" id="hangKeyboard"></div>
+            <button class="primary" id="hangReset">Otra palabra</button>
+        </div>
+
+        <div class="bot-game-panel" id="memoryBattle">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>🧠 Memory Battle</h3>
+            <p class="status" id="mbStatus">Encuentra parejas. Tú empiezas.</p>
+            <p class="score" id="mbScore">Tú: 0 parejas | Bot: 0 parejas</p>
+            <div class="memory-grid battle-grid" id="mbGrid"></div>
+            <button class="primary" id="mbReset">Mezclar cartas</button>
+        </div>
+
+        <div class="bot-game-panel" id="battleship">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>🚢 Battleship</h3>
+            <p class="hint">Ataca el tablero del bot. ¡Hunde todos sus barcos!</p>
+            <p class="status" id="shipStatus">Tu tablero está a la izquierda y el del bot a la derecha.</p>
+            <div class="ships-layout">
+                <div><h4>Tu flota</h4><div class="ship-grid" id="playerShips"></div></div>
+                <div><h4>Tablero del bot</h4><div class="ship-grid" id="botShips"></div></div>
+            </div>
+            <button class="primary" id="shipReset">Nueva batalla</button>
+        </div>
+
+        <div class="bot-game-panel" id="guess">
+            <button class="back-bot" data-back-bot>← Volver a los juegos</button>
+            <h3>🔢 Guess the Number</h3>
+            <p class="status" id="guessStatus">El bot ha elegido un número del 1 al 100.</p>
+            <form id="guessForm" class="toolbar">
+                <input id="guessInput" type="number" min="1" max="100" placeholder="Escribe un número" required>
+                <button class="primary" type="submit">Adivinar</button>
+            </form>
+            <p class="status" id="guessHint">¿Cuál será?</p>
+            <p class="score" id="guessAttempts">Intentos: 0</p>
+            <button class="primary" id="guessReset">Nuevo número</button>
+        </div>
+    </section>
+</main>
+
+<footer>🎮 ARCADE ZONE — ¡Diviértete jugando!</footer>
+<script src="script.js"></script>
+</body>
+</html>
